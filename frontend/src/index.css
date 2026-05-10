@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-body: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f5f9;
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border-subtle: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --malicious: #dc2626;
+  --malicious-bg: #fef2f2;
+  --malicious-bdr: #fca5a5;
+
+  --suspicious: #d97706;
+  --suspicious-bg: #fffbeb;
+  --suspicious-bdr: #fcd34d;
+
+  --harmless: #059669;
+  --harmless-bg: #f0fdf4;
+  --harmless-bdr: #6ee7b7;
+
+  --undetected: #64748b;
+  --undetected-bg: #f8fafc;
+
+  --vt-blue: #2563eb;
+  --vt-blue-bg: #eff6ff;
+  --vt-blue-bdr: #93c5fd;
+  --vt-glow: rgba(37, 99, 235, 0.15);
+
+  --otx-teal: #0891b2;
+  --otx-teal-bg: #ecfeff;
+  --otx-teal-bdr: #67e8f9;
+
+  --abuse-orange: #ea580c;
+  --abuse-orange-bg: #fff7ed;
+  --abuse-orange-bdr: #fed7aa;
+
+  --ai-purple: #7c3aed;
+  --ai-purple-bg: #f5f3ff;
+  --ai-purple-bdr: #c4b5fd;
+
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--bg-body) !important;
+  min-height: 100vh;
+}
+
+/* kill any leftover dark overlay from previous theme */
+body::before,
+body::after {
+  display: none !important;
+  content: none !important;
+}
+
+#root {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: var(--text-primary);
+}

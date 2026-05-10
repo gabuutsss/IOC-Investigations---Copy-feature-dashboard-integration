@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String       @id @default(uuid())
+  fullName    String
+  email       String       @unique
+  username    String       @unique
+  password    String
+  role        String       @default("USER")
+  status      String       @default("PENDING")
+  createdAt   DateTime     @default(now())
+  collections Collection[]
+  links       Link[]
+}
+
+model Collection {
+  id               Int          @id @default(autoincrement())
+  name             String
+  type             String       @default("GROUP")
+  position         Int          @default(0)
+  userId           String?
+  parentId         Int?
+  
+  // Visibility & Template System
+  visibility       String       @default("PRIVATE") // PUBLIC, MEMBER, PRIVATE
+  isTemplate       Boolean      @default(false)
+  masterCollectionId Int?
+  masterCollection   Collection?  @relation("CollectionTemplateClones", fields: [masterCollectionId], references: [id])
+  clones             Collection[] @relation("CollectionTemplateClones")
+  lastSyncedAt     DateTime?
+
+  // Trash System
+  deletedAt        DateTime?
+
+  parent           Collection?  @relation("SubCollections", fields: [parentId], references: [id], onDelete: Cascade)
+  children         Collection[] @relation("SubCollections")
+  user             User?         @relation(fields: [userId], references: [id])
+  links            Link[]       @relation("CollectionToLink")
+}
+
+model Link {
+  id                  Int          @id @default(autoincrement())
+  title               String
+  url                 String
+  color               String       @default("bg-indigo-500")
+  isGlobalPinned      Boolean      @default(false)
+  isCategoryPinned    Boolean      @default(false)
+  pinnedCollectionIds String       @default("")
+  noteContent         String?
+  clicks              Int          @default(0)
+  tags                String
+  userId              String?      // Opsional jika aset global tidak terikat user tertentu
+  
+  // Visibility & Template System
+  visibility          String       @default("PRIVATE") // PUBLIC, MEMBER, PRIVATE
+  isTemplate          Boolean      @default(false)
+  masterLinkId        Int?
+  masterLink          Link?        @relation("LinkTemplateClones", fields: [masterLinkId], references: [id])
+  clones              Link[]       @relation("LinkTemplateClones")
+  lastSyncedAt        DateTime?
+
+  // Trash System
+  deletedAt           DateTime?
+
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+  credentials         Credential[]
+  user                User?        @relation(fields: [userId], references: [id])
+  collections         Collection[] @relation("CollectionToLink")
+}
+
+model Credential {
+  id        Int      @id @default(autoincrement())
+  linkId    Int
+  label     String?  @default("Akun Utama")
+  username  String?
+  password  String?
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  link      Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+}
